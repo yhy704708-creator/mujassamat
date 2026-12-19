@@ -2,42 +2,77 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0f13" />
 <title>مكتبة المجسمات</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <style>
   :root{
-    --bg:#0d0f13; --panel:#15181f; --line:#242a35; --text:#e9edf3; --dim:#8b95a6; --accent:#4b7bf5;
+    --bg:#0d0f13; --panel:#15181f; --panel2:#1b1f28; --line:#242a35; --text:#e9edf3;
+    --dim:#8b95a6; --accent:#4b7bf5; --radius:16px;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{position:sticky;top:0;z-index:20;background:rgba(13,15,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 18px 10px}
-  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
-  .count{font-size:12px;color:var(--dim)}
-  input[type=search]{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--text);
-    border-radius:10px;padding:10px 14px;font-size:14px;font-family:inherit;outline:none}
-  input[type=search]:focus{border-color:var(--accent)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overscroll-behavior-y:none}
+  header{position:sticky;top:0;z-index:20;background:rgba(13,15,19,.94);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    padding:12px 14px 10px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .row{display:flex;align-items:center;gap:10px}
+  h1{font-size:15px;margin:0;font-weight:650;white-space:nowrap}
+  .count{font-size:11px;color:var(--dim);white-space:nowrap}
+  .search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);
+    color:var(--text);border-radius:12px;padding:10px 13px;font-size:14px;
+    font-family:inherit;outline:none}
+  .search:focus{border-color:var(--accent)}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--dim);
-    border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
-  .chip:hover{color:var(--text)}
+  .chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);
+    color:var(--dim);border-radius:999px;padding:7px 13px;font-size:12.5px;
+    font-family:inherit;cursor:pointer;transition:.15s}
   .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  main{padding:16px 18px 60px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-  .card:hover{border-color:#3a4356}
-  model-viewer{width:100%;height:170px;background:radial-gradient(circle at 50% 40%,#1d2230,#12151c 70%);
-    --poster-color:transparent;--progress-bar-color:var(--accent);--progress-bar-height:2px}
-  .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
-  .name{font-size:13px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .sub{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
-  .dl{display:block;text-align:center;text-decoration:none;background:#1e2532;border:1px solid var(--line);
-    color:var(--text);border-radius:9px;padding:8px;font-size:12.5px;font-weight:600}
-  .dl:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .empty{color:var(--dim);padding:40px;text-align:center}
-  footer{padding:0 18px 40px;color:var(--dim);font-size:11.5px;line-height:1.7}
+  main{padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+  @media(min-width:1200px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;transition:transform .16s,border-color .16s;
+    display:flex;flex-direction:column}
+  .card:active{transform:scale(.985)}
+  @media(hover:hover){.card:hover{border-color:#38414f;transform:translateY(-2px)}}
+  .thumb{position:relative;aspect-ratio:4/3;background:
+    radial-gradient(120% 90% at 50% 15%,#232a36 0%,#12151b 70%);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .meta{padding:9px 10px 10px;display:flex;flex-direction:column;gap:3px}
+  .name{font-size:13px;font-weight:600;line-height:1.25;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sub{font-size:11px;color:var(--dim);display:flex;justify-content:space-between;gap:6px}
+  .empty{text-align:center;color:var(--dim);padding:60px 20px;font-size:14px}
+  footer{color:var(--dim);font-size:11.5px;text-align:center;padding:0 14px 26px;line-height:1.7}
+  footer a{color:var(--dim)}
+
+  /* preview page */
+  #view{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;
+    flex-direction:column;padding-top:env(safe-area-inset-top)}
+  #view.on{display:flex}
+  .vbar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .back{background:var(--panel);border:1px solid var(--line);color:var(--text);
+    width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;flex:0 0 auto}
+  .vtitle{flex:1;min-width:0}
+  .vtitle b{display:block;font-size:14px;font-weight:650;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vtitle span{font-size:11.5px;color:var(--dim)}
+  model-viewer{width:100%;flex:1;background:
+    radial-gradient(120% 80% at 50% 20%,#222834 0%,#0f1218 72%);
+    --poster-color:transparent;touch-action:none}
+  .vfoot{padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);display:flex;gap:10px}
+  .btn{flex:1;background:var(--accent);color:#fff;border:0;border-radius:12px;
+    padding:13px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;
+    text-align:center;text-decoration:none;display:block}
+  .btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -45,87 +80,109 @@
   <div class="row">
     <h1>مكتبة المجسمات</h1>
     <span class="count" id="count"></span>
-    <input id="q" type="search" placeholder="ابحث عن مجسم..." autocomplete="off" />
+    <input class="search" id="q" type="search" placeholder="ابحث عن مجسم..." autocomplete="off" />
   </div>
   <div class="chips" id="chips"></div>
 </header>
+
 <main>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none">مفيش نتايج</div>
+  <div class="empty" id="empty" hidden>مفيش نتائج مطابقة</div>
+  <footer id="foot"></footer>
 </main>
-<footer id="foot"></footer>
+
+<div id="view">
+  <div class="vbar">
+    <button class="back" id="back" aria-label="رجوع">›</button>
+    <div class="vtitle"><b id="vname"></b><span id="vsub"></span></div>
+  </div>
+  <model-viewer id="mv" camera-controls auto-rotate rotation-per-second="18deg"
+    shadow-intensity="0.7" exposure="1.05" alt="معاينة المجسم"></model-viewer>
+  <div class="vfoot">
+    <a class="btn" id="dl" download>تحميل GLB</a>
+    <button class="btn ghost" id="close2">رجوع للمكتبة</button>
+  </div>
+</div>
 
 <script>
-const grid = document.getElementById('grid');
-const emptyEl = document.getElementById('empty');
-const countEl = document.getElementById('count');
-const footEl = document.getElementById('foot');
-let DATA = [], activeCat = 'all', query = '';
+const grid=document.getElementById('grid'), emptyEl=document.getElementById('empty');
+const countEl=document.getElementById('count'), chipsEl=document.getElementById('chips');
+const qEl=document.getElementById('q');
+let DATA=[], activeCat='all', query='';
 
-const LABELS = {
-  all:'الكل', car:'عربيات', racing:'سباقات', train:'قطر', watercraft:'مراكب',
-  'mini-characters':'شخصيات', weapon:'أسلحة', food:'أكل', furniture:'أثاث',
-  nature:'طبيعة', space:'فضاء', 'fantasy-town':'مدن خيالية', characters:'مجسمات متحركة'
-};
-const ORDER = ['all','characters','car','racing','train','watercraft','mini-characters','weapon','food','furniture','nature','space','fantasy-town'];
+const LABELS={all:'الكل',car:'عربيات',racing:'سباقات',train:'قطر',watercraft:'مراكب',
+ 'mini-characters':'شخصيات',weapon:'أسلحة',food:'أكل',furniture:'أثاث',nature:'طبيعة',
+ space:'فضاء','fantasy-town':'مدن خيالية',characters:'مجسمات متحركة'};
+const ORDER=['all','car','racing','train','watercraft','mini-characters','weapon','food',
+ 'furniture','nature','space','fantasy-town'];
 
-function fmt(b){ return b >= 1024*1024 ? (b/1048576).toFixed(1)+' م.ب' : Math.round(b/1024)+' ك.ب'; }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' م.ب':Math.round(b/1024)+' ك.ب';
+const thumbOf=id=>'thumbs/'+id.replace('/','__')+'.png';
 
 function renderChips(){
-  const cats = [...new Set(DATA.map(d=>d.category))];
-  const list = ORDER.filter(c=>c==='all'||cats.includes(c)).concat(cats.filter(c=>!ORDER.includes(c)));
-  const wrap = document.getElementById('chips');
-  wrap.innerHTML = '';
+  const cats=[...new Set(DATA.map(d=>d.category))];
+  const list=ORDER.filter(c=>c==='all'||cats.includes(c)).concat(cats.filter(c=>!ORDER.includes(c)));
+  chipsEl.innerHTML='';
   list.forEach(c=>{
-    const b = document.createElement('button');
-    b.className = 'chip' + (c===activeCat?' on':'');
-    const n = c==='all'? DATA.length : DATA.filter(d=>d.category===c).length;
-    b.textContent = `${LABELS[c]||c} ${n}`;
-    b.onclick = ()=>{ activeCat=c; renderChips(); render(); };
-    wrap.appendChild(b);
+    const n=c==='all'?DATA.length:DATA.filter(d=>d.category===c).length;
+    const b=document.createElement('button');
+    b.className='chip'+(c===activeCat?' on':'');
+    b.textContent=(LABELS[c]||c)+' '+n;
+    b.onclick=()=>{activeCat=c;renderChips();render();};
+    chipsEl.appendChild(b);
   });
 }
 
 function render(){
-  const q = query.trim().toLowerCase();
-  const list = DATA.filter(d =>
-    (activeCat==='all' || d.category===activeCat) &&
-    (!q || d.name.toLowerCase().includes(q) || d.category.includes(q))
-  );
-  grid.innerHTML = '';
-  emptyEl.style.display = list.length ? 'none' : 'block';
-  countEl.textContent = `${list.length} مجسم`;
-  const frag = document.createDocumentFragment();
-  list.forEach(d=>{
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <model-viewer src="${d.file}" alt="${d.name}" camera-controls touch-action="pan-y"
-        loading="lazy" reveal="auto" shadow-intensity="0.6" exposure="1.1"
-        environment-image="neutral" interaction-prompt="none"></model-viewer>
+  const q=query.trim().toLowerCase();
+  const list=DATA.filter(d=>(activeCat==='all'||d.category===activeCat)&&
+    (!q||d.name.toLowerCase().includes(q)||d.id.toLowerCase().includes(q)));
+  countEl.textContent=DATA.length+' مجسم';
+  emptyEl.hidden=list.length>0;
+  grid.innerHTML=list.map(d=>`
+    <article class="card" data-id="${esc(d.id)}">
+      <div class="thumb"><img loading="lazy" decoding="async" src="${thumbOf(d.id)}" alt="${esc(d.name)}"></div>
       <div class="meta">
-        <div class="name" title="${d.name}">${d.name}</div>
+        <div class="name">${esc(d.name)}</div>
         <div class="sub"><span>${LABELS[d.category]||d.category}</span><span>${fmt(d.bytes)}</span></div>
-        <a class="dl" href="${d.file}" download>تحميل GLB</a>
-      </div>`;
-    frag.appendChild(card);
-  });
-  grid.appendChild(frag);
+      </div>
+    </article>`).join('');
 }
 
-document.getElementById('q').addEventListener('input', e=>{ query = e.target.value; render(); });
+function openModel(id){
+  const d=DATA.find(x=>x.id===id); if(!d) return;
+  const view=document.getElementById('view');
+  document.getElementById('vname').textContent=d.name;
+  document.getElementById('vsub').textContent=(LABELS[d.category]||d.category)+' · '+fmt(d.bytes);
+  const mv=document.getElementById('mv');
+  mv.setAttribute('src',d.file);
+  const dl=document.getElementById('dl');
+  dl.href=d.file; dl.setAttribute('download',d.file.split('/').pop());
+  view.classList.add('on');
+  history.replaceState(null,'','#/'+d.id);
+  document.body.style.overflow='hidden';
+}
+function closeModel(){
+  document.getElementById('view').classList.remove('on');
+  document.getElementById('mv').removeAttribute('src');
+  history.replaceState(null,'',location.pathname);
+  document.body.style.overflow='';
+}
 
-fetch('catalog.json').then(r=>r.json()).then(cat=>{
-  DATA = cat.items.sort((a,b)=>a.name.localeCompare(b.name));
-  const total = DATA.reduce((s,d)=>s+d.bytes,0);
-  footEl.innerHTML = `${DATA.length} مجسم · ${fmt(total)} إجمالي · متوسط ${Math.round(total/DATA.length/1024)} ك.ب للمجسم<br>
-    كل المجسمات بترخيص CC0 من Kenney و KayKit و Quaternius · مضغوطة بـ meshopt<br>
-    للتشغيل محلياً: python3 -m http.server 8000`;
-  renderChips();
-  render();
-  window.__loaded = DATA.length;
-}).catch(e=>{
-  footEl.textContent = 'فشل تحميل الكتالوج: شغّل المجلد من سيرفر محلي';
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(c) openModel(c.dataset.id);
+});
+document.getElementById('back').onclick=closeModel;
+document.getElementById('close2').onclick=closeModel;
+qEl.addEventListener('input',()=>{query=qEl.value;render();});
+
+fetch('catalog.json').then(r=>r.json()).then(d=>{
+  DATA=d.items||[];
+  document.getElementById('foot').innerHTML=
+    `${DATA.length} مجسم · المصدر Kenney (CC0 1.0) · ${new Set(DATA.map(x=>x.category)).size} تصنيف`;
+  renderChips(); render();
+  if(location.hash.startsWith('#/')) openModel(decodeURIComponent(location.hash.slice(2)));
 });
 </script>
 </body>
