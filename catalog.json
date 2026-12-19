@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-19",
- "count": 50,
+ "count": 49,
  "items": [
   {
    "id": "characters/soldier",
@@ -478,18 +478,6 @@
    "desc": "شخصية بشرية rigged",
    "file": "models/characters/characters__Suit_Male.glb",
    "bytes": 705304,
-   "source": "Quaternius",
-   "license": "CC0 1.0",
-   "rigged": true
-  },
-  {
-   "id": "characters/VikingHelmet",
-   "name": "Viking Helmet",
-   "category": "characters",
-   "style": "stylized",
-   "desc": "شخصية بشرية rigged",
-   "file": "models/characters/characters__VikingHelmet.glb",
-   "bytes": 750040,
    "source": "Quaternius",
    "license": "CC0 1.0",
    "rigged": true
