@@ -185,5 +185,23 @@ fetch('catalog.json').then(r=>r.json()).then(d=>{
   if(location.hash.startsWith('#/')) openModel(decodeURIComponent(location.hash.slice(2)));
 });
 </script>
+
+<script>
+(function(){
+  const mv=document.getElementById('mv');
+  if(!mv) return;
+  mv.addEventListener('load',()=>{
+    try{
+      const m=mv.model;
+      if(!m) return;
+      m.traverse(o=>{
+        const n=(o.name||'').toLowerCase();
+        if(n.includes('icosphere')||n.includes('sphere')&&n.includes('collision')) o.visible=false;
+        if(o.isMesh && o.material){ o.material.side=2; o.material.needsUpdate=true; }
+      });
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
