@@ -180,7 +180,7 @@ qEl.addEventListener('input',()=>{query=qEl.value;render();});
 fetch('catalog.json').then(r=>r.json()).then(d=>{
   DATA=d.items||[];
   document.getElementById('foot').innerHTML=
-    `${DATA.length} مجسم · المصدر Kenney (CC0 1.0) · ${new Set(DATA.map(x=>x.category)).size} تصنيف`;
+    `${DATA.length} مجسم · المصدر مجسمات بشر rigged · مصادر مفتوحة · ${new Set(DATA.map(x=>x.category)).size} تصنيف`;
   renderChips(); render();
   if(location.hash.startsWith('#/')) openModel(decodeURIComponent(location.hash.slice(2)));
 });
