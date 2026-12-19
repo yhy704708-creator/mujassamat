@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-19",
- "count": 52,
+ "count": 50,
  "items": [
   {
    "id": "characters/soldier",
@@ -411,18 +411,6 @@
    "rigged": true
   },
   {
-   "id": "characters/Pug",
-   "name": "Pug",
-   "category": "characters",
-   "style": "stylized",
-   "desc": "شخصية بشرية rigged",
-   "file": "models/characters/characters__Pug.glb",
-   "bytes": 532196,
-   "source": "Quaternius",
-   "license": "CC0 1.0",
-   "rigged": true
-  },
-  {
    "id": "characters/Ranger",
    "name": "Ranger",
    "category": "characters",
@@ -442,18 +430,6 @@
    "desc": "شخصية بشرية rigged",
    "file": "models/characters/characters__Rogue.glb",
    "bytes": 525968,
-   "source": "Quaternius",
-   "license": "CC0 1.0",
-   "rigged": true
-  },
-  {
-   "id": "characters/Rogue_Dagger",
-   "name": "Rogue Dagger",
-   "category": "characters",
-   "style": "stylized",
-   "desc": "شخصية بشرية rigged",
-   "file": "models/characters/characters__Rogue_Dagger.glb",
-   "bytes": 29336,
    "source": "Quaternius",
    "license": "CC0 1.0",
    "rigged": true
